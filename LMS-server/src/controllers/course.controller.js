@@ -207,4 +207,31 @@ module.exports = {
 
     },
 
+    getCourseByTrainer: async (req, res) => {
+        let { trainerId } = req.params
+        console.log(trainerId);
+
+
+        try {
+            let response = await Course(req.db).find({ instructors: { $in: [trainerId] } })
+            console.log(response);
+
+
+            return res.status(201).json({
+                message: 'course by mentor read successfully',
+                data: response,
+            });
+
+
+        } catch (error) {
+            console.log(error);
+
+            return res.status(500).json({
+                message: 'An error occurred while reading the course.',
+                error: error.message,
+            });
+
+        }
+    }
+
 }

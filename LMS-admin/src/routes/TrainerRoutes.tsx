@@ -16,6 +16,7 @@ import Dashboard from "../pages/trainer/Dashboard";
 import BatchesPage from "../pages/trainer/Batch";
 import PageNotFound from "../components/common/PageNotFound";
 import BatchDetailsPage from "../pages/trainer/BatchDetail";
+import CourseList from "../pages/trainer/Course";
 
 const TrainerRoutes = () => {
     return (
@@ -31,6 +32,7 @@ const TrainerRoutes = () => {
                     <Route path="/student/:id" element={<StudentDetailsPage />} />
                     <Route path="/batch" element={<BatchesPage />} />
                     <Route path="/batch/:id" element={<BatchDetailsPage />} />
+                    <Route path="/course" element={<CourseList />} />
 
 
 

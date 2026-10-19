@@ -3,7 +3,18 @@ const mongoose = require('mongoose')
 const { Student, CourseDetails } = require("../models/student.model");
 
 
+function generateBatchCode(courseName, batchNumber) {
+    const currentYear = new Date().getFullYear().toString().slice(-2);
 
+    const courseCode = courseName
+        .replace(/[^a-zA-Z]/g, "")
+        .slice(0, 2)
+        .toUpperCase();
+
+    const formattedNumber = (1000 + batchNumber).toString();
+
+    return `EJ${currentYear}${courseCode}${formattedNumber}`;
+}
 
 
 module.exports = {
@@ -25,16 +36,14 @@ module.exports = {
         } = req.body
 
         try {
-            let count = await Batch(req.db).find().count()
-            count++;
+            let batchCount = await Batch(req.db).find().count()
 
-            console.log(count);
-
+            let batchCode = generateBatchCode(batchName, batchCount + 1)
 
 
             let response = await Batch(req.db).create({
                 batchName,
-                batchCode: 'FL' + count,
+                batchCode,
                 course,
                 startDate,
                 endDate,
@@ -437,7 +446,7 @@ module.exports = {
 
         console.log(id);
         console.log(req.body);
-        
+
 
         try {
             const {

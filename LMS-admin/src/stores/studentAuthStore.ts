@@ -10,6 +10,7 @@ export interface Student {
     email: string;
     mobileNumber?: string;
     enrollmentNumber?: string;
+    status?: string
 }
 
 interface StudentAuthState {

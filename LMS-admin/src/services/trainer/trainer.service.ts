@@ -292,3 +292,28 @@ export const getMentorBatchesByDay = async ({
 
   return response.data.data;
 };
+
+
+export interface Course {
+  _id: string;
+  courseCode: string;
+  courseName: string;
+  description: string;
+  duration: number;
+  image?: string;
+  modules: string[];
+}
+
+interface CourseResponse {
+  success: boolean;
+  message: string;
+  data: Course[];
+}
+
+export const getCourses = async (trainerId: string): Promise<Course[]> => {
+  const response = await api.get<CourseResponse>(
+    `/course/trainer/${trainerId}`
+  );
+
+  return response.data.data;
+};

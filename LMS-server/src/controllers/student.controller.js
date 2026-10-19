@@ -70,7 +70,7 @@ module.exports = {
 
             const studentCount = await Student(req.db).find().count()
 
-            const enrollmentNumber = generateStudentCode(studentCount)
+            const enrollmentNumber = generateStudentCode(studentCount+1)
 
             let stud = await Student(req.db).create({
                 firstName,

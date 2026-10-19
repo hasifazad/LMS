@@ -16,6 +16,7 @@ type CertificateProps = {
     instructorName?: string;
 };
 
+
 const Certificate: React.FC<CertificateProps> = ({
     studentName = "Hasif Azad",
     courseName = "MERN Stack Development",
@@ -27,6 +28,8 @@ const Certificate: React.FC<CertificateProps> = ({
 
 
     const { student: user, logout } = useStudentAuthStore();
+
+    const isCompleted = user?.status === "completed";
 
     const downloadCertificate = async () => {
         if (!certificateRef.current) return;
@@ -49,6 +52,7 @@ const Certificate: React.FC<CertificateProps> = ({
         pdf.save(`${studentName}-certificate.pdf`);
     };
 
+
     if (!user) {
         return (
             <Navigate to={'/student/login'} />
@@ -61,184 +65,74 @@ const Certificate: React.FC<CertificateProps> = ({
             style={{ backgroundColor: "#f3f4f6" }}
         >
             {/* Certificate */}
+            <div className="relative w-full max-w-[1100px] aspect-[1100/780]">
+                <div
+                    ref={certificateRef}
+                    className={`relative w-full h-full ${!isCompleted ? "blur-sm select-none" : ""
+                        }`}
+                >
+                    {/* Background Template */}
+                    <img
+                        src={certificate}
+                        alt="Certificate"
+                        className="absolute inset-0 w-full h-full"
+                    />
 
-            <div ref={certificateRef} className="relative w-[1100px] h-[780px]">
+                    {/* Student Name */}
+                    <h1 className="absolute top-[35.9%] left-1/2 -translate-x-1/2 text-5xl font-normal font-serif italic">
+                        {user?.firstName} {user?.lastName}
+                    </h1>
 
-                {/* Background Template */}
-                <img
-                    src={certificate}
-                    alt="Certificate"
-                    className="absolute inset-0 w-full h-full"
-                />
+                    {/* Course */}
+                    <p className="absolute top-[51.3%] left-1/2 -translate-x-1/2 text-2xl">
+                        {courseName}
+                    </p>
+                </div>
 
-                {/* Dynamic Name */}
-                <h1 className="absolute top-[280px] left-1/2 -translate-x-1/2 text-5xl font-normal font-serif italic">
-                    {user?.firstName + " " + user?.lastName}
-                </h1>
+                {/* Locked Certificate Overlay */}
+                {!isCompleted && (
+                    <div className="absolute inset-0 z-10 flex flex-col items-center justify-center rounded-lg bg-white/40 p-6 text-center">
+                        <div className="rounded-full bg-white p-4 shadow-md">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-10 w-10 text-yellow-600"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth={2}
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-7a2 2 0 00-2-2H6a2 2 0 00-2 2v7a2 2 0 002 2zm10-11V7a4 4 0 00-8 0v4h8z"
+                                />
+                            </svg>
+                        </div>
 
-                {/* Course */}
-                <p className="absolute top-[400px] left-1/2 -translate-x-1/2 text-2xl">
-                    {courseName}
-                </p>
+                        <h2 className="mt-4 text-2xl font-bold text-gray-900">
+                            Certificate Locked
+                        </h2>
 
+                        <p className="mt-2 max-w-md text-gray-700">
+                            Complete your course to unlock and download your certificate.
+                        </p>
+                    </div>
+                )}
             </div>
 
             {/* Download Button */}
             <button
                 onClick={downloadCertificate}
-                className="px-8 py-3 rounded-xl text-lg font-semibold shadow-lg transition-all text-white"
-                style={{
-                    backgroundColor: "#ca8a04",
-                }}
+                disabled={!isCompleted}
+                className={`rounded-xl px-8 py-3 text-lg font-semibold text-white shadow-lg transition-all ${isCompleted
+                    ? "bg-yellow-600 hover:bg-yellow-700"
+                    : "cursor-not-allowed bg-gray-400 opacity-70"
+                    }`}
             >
-                Download Certificate
+                {isCompleted ? "Download Certificate" : "Certificate Locked"}
             </button>
         </div>
     );
 };
 
 export default Certificate;
-
-
-//   <>
-
-//                 <div
-//                     ref={certificateRef}
-//                     className="relative w-[1100px] h-[780px] shadow-2xl border-[16px] overflow-hidden"
-//                     style={{
-//                         backgroundColor: "#ffffff",
-//                         borderColor: "#ca8a04",
-//                     }}
-//                 >
-//                     {/* Decorative Background */}
-//                     <div
-//                         className="absolute inset-0 border-[10px] m-4 pointer-events-none"
-//                         style={{
-//                             borderColor: "#facc15",
-//                         }}
-//                     />
-
-//                     {/* Top Section */}
-//                     <div className="flex flex-col items-center mt-16">
-//                         <h1
-//                             className="text-6xl font-extrabold tracking-widest uppercase"
-//                             style={{ color: "#a16207" }}
-//                         >
-//                             Certificate
-//                         </h1>
-
-//                         <p
-//                             className="mt-4 text-xl tracking-[0.4em] uppercase"
-//                             style={{ color: "#6b7280" }}
-//                         >
-//                             Of Completion
-//                         </p>
-//                     </div>
-
-//                     {/* Content */}
-//                     <div className="flex flex-col items-center justify-center mt-24 px-20 text-center">
-//                         <p
-//                             className="text-2xl"
-//                             style={{ color: "#4b5563" }}
-//                         >
-//                             This certificate is proudly presented to
-//                         </p>
-
-//                         <h2
-//                             className="mt-8 text-6xl font-bold font-serif"
-//                             style={{ color: "#1f2937" }}
-//                         >
-//                             {studentName}
-//                         </h2>
-
-//                         <div
-//                             className="w-2/3 border-b-2 mt-4"
-//                             style={{ borderColor: "#9ca3af" }}
-//                         />
-
-//                         <p
-//                             className="mt-10 text-2xl leading-relaxed max-w-4xl"
-//                             style={{ color: "#4b5563" }}
-//                         >
-//                             For successfully completing the course
-//                         </p>
-
-//                         <h3
-//                             className="mt-5 text-4xl font-bold"
-//                             style={{ color: "#a16207" }}
-//                         >
-//                             {courseName}
-//                         </h3>
-
-//                         <p
-//                             className="mt-10 text-lg max-w-3xl"
-//                             style={{ color: "#6b7280" }}
-//                         >
-//                             Your dedication, hard work, and commitment towards learning are
-//                             highly appreciated.
-//                         </p>
-//                     </div>
-
-//                     {/* Bottom Section */}
-//                     <div className="absolute bottom-16 left-0 right-0 px-20 flex justify-between items-end">
-//                         {/* Date */}
-//                         <div className="flex flex-col items-center">
-//                             <p
-//                                 className="border-t pt-2 w-52 text-center"
-//                                 style={{
-//                                     borderColor: "#6b7280",
-//                                     color: "#374151",
-//                                 }}
-//                             >
-//                                 Issued Date
-//                             </p>
-
-//                             <span className="mt-1 text-lg font-medium">
-//                                 {issuedDate}
-//                             </span>
-//                         </div>
-
-//                         {/* Seal */}
-//                         <div
-//                             className="flex items-center justify-center w-32 h-32 rounded-full border-4 font-bold text-center text-sm"
-//                             style={{
-//                                 borderColor: "#a16207",
-//                                 color: "#a16207",
-//                             }}
-//                         >
-//                             VERIFIED
-//                             <br />
-//                             CERTIFICATE
-//                         </div>
-
-//                         {/* Signature */}
-//                         <div className="flex flex-col items-center">
-//                             <p
-//                                 className="text-3xl font-signature"
-//                                 style={{ color: "#1f2937" }}
-//                             >
-//                                 {instructorName}
-//                             </p>
-
-//                             <p
-//                                 className="border-t pt-2 w-52 text-center"
-//                                 style={{
-//                                     borderColor: "#6b7280",
-//                                     color: "#374151",
-//                                 }}
-//                             >
-//                                 Authorized Signature
-//                             </p>
-//                         </div>
-//                     </div>
-
-//                     {/* Certificate ID */}
-//                     <div
-//                         className="absolute bottom-5 left-10 text-sm tracking-wide"
-//                         style={{ color: "#6b7280" }}
-//                     >
-//                         Certificate ID: {certificateId}
-//                     </div>
-//                 </div>
-
-//             </>

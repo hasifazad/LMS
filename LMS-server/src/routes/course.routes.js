@@ -6,7 +6,8 @@ const {
     getAllCourses,    // More consistent naming
     updateCourse,
     deleteCourse,
-    getAllCourseNames
+    getAllCourseNames,
+    getCourseByTrainer
 } = require('../controllers/course.controller');
 
 /**
@@ -20,6 +21,11 @@ router.post('/', createCourse);
  * @desc Get all courses
  */
 router.get('/', getAllCourses);
+
+
+router.get('/trainer/:trainerId', getCourseByTrainer);
+
+
 
 router.get('/list', getAllCourseNames);
 
