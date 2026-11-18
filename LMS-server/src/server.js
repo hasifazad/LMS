@@ -6,6 +6,7 @@ const https = require('https');
 const fs = require('fs');
 const morgan = require('morgan');
 const logger = require('./utils/logger');
+const client = require("prom-client")
 
 dotenv.config(); // Load environment variables
 
@@ -31,11 +32,12 @@ const connectMainDB = async () => {
         console.log('✅ Connected to Main DB');
         return connection;
     } catch (error) {
+        console.log(error)
         console.error('❌ Main DB connection failed:');
 
     }
 };
-connectMainDB()
+// connectMainDB()
 
 // setInterval(async () => {
 //     console.log("State:", mongoose.connection.readyState);
@@ -67,6 +69,8 @@ const trainerRoutes = require('./routes/trainer.routes');
 const studentRoutes = require('./routes/student.routes');
 const batchRoutes = require('./routes/batch.routes');
 const courseRoutes = require('./routes/course.routes');
+const assignmentRoutes = require('./routes/assignment.routes');
+
 const organisationRoutes = require('./routes/organisation.routes');
 const feedbackRoutes = require("./routes/feedback.routes");
 const adminRoutes = require('./routes/admin.routes');
@@ -84,6 +88,7 @@ app.use('/api/v1/trainer', trainerRoutes);
 app.use('/api/v1/student', studentRoutes);
 app.use('/api/v1/batch', batchRoutes);
 app.use('/api/v1/course', courseRoutes);
+app.use('/api/v1/assignment', assignmentRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
 
@@ -93,6 +98,17 @@ app.use("/api/v1/feedback", feedbackRoutes);
 app.get('/test', (req, res) => {
     res.json('hi,this is from server')
 })
+
+app.get("/metrics", async (req, res) => {
+    res.set("Content-Type", client.register.contentType);
+
+    const metrics = await client.register.metrics();
+
+    console.log(metrics);
+    
+
+    res.end(metrics);
+});
 
 
 // Replace with your MongoDB connection string (local or MongoDB Atlas)
@@ -128,11 +144,29 @@ app.use((err, req, res, next) => {
     });
 });
 
+let http = require("http")
+let server = http.createServer(app)
+let socket = require("socket.io")
+
+let io = socket(server, {
+    cors: {
+        origin: "*"
+    }
+})
+
+io.on("connection", (socket) => {
+    console.log('haiii');
+
+    socket.on("joinchat", () => {
+
+    })
+
+})
 
 
 //  Start Server
 const PORT = process.env.PORT || 3001;
-app.listen(PORT, "0.0.0.0", () => {
+server.listen(PORT, "0.0.0.0", () => {
     console.log(`🚀 Server running on port ${PORT}`);
 });
 

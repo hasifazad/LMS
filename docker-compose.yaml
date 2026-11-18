@@ -1,0 +1,68 @@
+services:
+  lms-admin:
+    build:
+      context: ./LMS-admin
+      dockerfile: Dockerfile
+
+    container_name: lms-admin
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./LMS-admin:/app
+      - /app/node_modules
+
+    env_file:
+      - ./LMS-admin/.env
+
+    environment:
+      - NODE_ENV=development
+
+    depends_on:
+      - lms-server
+
+  lms-server:
+    build:
+      context: ./LMS-server
+      dockerfile: Dockerfile
+
+    container_name: lms-server
+
+    ports:
+      - "3000:3000"
+
+    volumes:
+      - ./LMS-server:/app
+      - /app/node_modules
+
+    env_file:
+      - ./LMS-server/.env
+
+    environment:
+      - NODE_ENV=development
+
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3001:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  prometheus_data:
+  grafana_data:

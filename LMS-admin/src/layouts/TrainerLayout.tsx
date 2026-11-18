@@ -39,6 +39,11 @@ const sidebarItems = [
         path: "/trainer/course",
     },
     {
+        title: "Assignment",
+        icon: Users,
+        path: "/trainer/assignment",
+    },
+    {
         title: "Settings",
         icon: Users,
         path: "/trainer/settings",

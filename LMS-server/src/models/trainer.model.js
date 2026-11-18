@@ -15,7 +15,7 @@ const trainerSchema = new mongoose.Schema({
     timestamps: true
 });
 
-mongoose.model('Trainer', trainerSchema)
+
 
 
 const staffIdentityDetailsSchema = new mongoose.Schema({
@@ -28,11 +28,6 @@ const staffIdentityDetailsSchema = new mongoose.Schema({
 }, {
     timestamps: true
 });
-
-
-
-
-
 
 
 

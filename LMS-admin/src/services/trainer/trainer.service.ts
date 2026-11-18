@@ -317,3 +317,140 @@ export const getCourses = async (trainerId: string): Promise<Course[]> => {
 
   return response.data.data;
 };
+
+
+
+export interface Assignment {
+  _id: string;
+  title: string;
+  description: string | null;
+  startDate: string | null;
+  dueDate: string | null;
+  fileUrl: string | null;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateAssignmentPayload {
+  title: string;
+  description: string | null;
+  startDate: string | null;
+  dueDate: string | null;
+  fileUrl: string | null;
+}
+
+export const createAssignment = async (
+  data: CreateAssignmentPayload
+): Promise<Assignment> => {
+  const response = await api.post("/assignment", data);
+
+  // Supports either { data: assignment } or { assignment: assignment }
+  const result = response.data;
+
+  return result.assignment ?? result.data ?? result;
+};
+
+
+
+export const getAssignments = async (id: string): Promise<Assignment[]> => {
+  const response = await api.get(`/assignment?createdBy=${id}`);
+  const result = response.data;
+
+  console.log(response.data);
+
+
+  return result.assignments ?? result.data ?? result;
+};
+
+export const deleteAssignment = async (
+  id: string
+): Promise<void> => {
+  await api.delete(`/assignment/${id}`);
+};
+
+
+export interface AssignmentStudent {
+  _id: string;
+  firstName?: string;
+  lastName?: string;
+  email?: string;
+  enrollmentNumber?: string;
+  profilePicture?: string;
+  batch?: {
+    _id: string;
+    batchName?: string;
+    batchCode?: string;
+  } | null;
+}
+
+export interface AssignedStudent {
+  _id: string;
+  studentId: AssignmentStudent;
+  batchId?: {
+    _id: string;
+    batchName?: string;
+    batchCode?: string;
+  } | null;
+  assignedVia: "individual" | "batch";
+  status: "pending" | "submitted" | "graded" | "late";
+  submissionDate?: string | null;
+  grade?: string | null;
+  feedback?: string | null;
+  fileUrl?: string | null;
+}
+
+export interface AssignmentStats {
+  assigned: number;
+  pending: number;
+  submitted: number;
+  graded: number;
+  late: number;
+}
+
+export const getAssignmentById = async (
+  id: string
+): Promise<Assignment> => {
+  const response = await api.get(`/assignment/${id}`);
+  return response.data.data;
+};
+
+export const assignStudents = async (
+  assignmentId: string,
+  studentIds: string[]
+) => {
+  const response = await api.post(
+    `/assignment/${assignmentId}/assign-students`,
+    { studentIds }
+  );
+  return response.data;
+};
+
+export const assignBatch = async (
+  assignmentId: string,
+  batchId: string
+) => {
+  const response = await api.post(
+    `/assignment/${assignmentId}/assign-batch`,
+    { batchId }
+  );
+  return response.data;
+};
+
+export const getAssignedStudents = async (
+  assignmentId: string
+): Promise<AssignedStudent[]> => {
+  const response = await api.get(
+    `/assignment/${assignmentId}/students`
+  );
+  return response.data.data ?? [];
+};
+
+export const getAssignmentStats = async (
+  assignmentId: string
+): Promise<AssignmentStats> => {
+  const response = await api.get(
+    `/assignment/${assignmentId}/stats`
+  );
+  return response.data.data;
+};

@@ -20,9 +20,11 @@ export interface BatchData {
     }[];
 }
 
-export const getBatches = async (): Promise<any> => {
-    const response = await api.get<any>("/batch");
+export const getBatches = async (mentorId): Promise<any> => {
+    const response = await api.get<any>(`/batch?mentorId=${mentorId}`);
 
+    console.log(response);
+    
 
     return response.data.data;
 };

@@ -115,6 +115,9 @@ const StudentDetailsPage: React.FC = () => {
 
                 const result = await getStudentById(id);
 
+                console.log(result);
+                
+
                 if (active) {
                     setStudent(result);
                 }

@@ -125,6 +125,15 @@ const StudentPersonalDetails = ({
                                     : null
                             }
                         />
+
+                        <DetailField
+                            label="Batch Name"
+                            value={
+                                student?.batch?.batchName
+                                    ? `${student?.batch?.batchName}`
+                                    : null
+                            }
+                        />
                     </div>
                 </div>
             </section>

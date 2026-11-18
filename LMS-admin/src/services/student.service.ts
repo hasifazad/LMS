@@ -36,34 +36,34 @@ export const getStudentAttendance = async (id: string) => {
 };
 
 
-export const getStudentAssignments = async (studentId: string) => {
-  const response = await api.get(`/student/${studentId}/assignment`);
+// export const getStudentAssignments = async (studentId: string) => {
+//   const response = await api.get(`/student/${studentId}/assignment`);
 
-  return response.data.data;
-};
+//   return response.data.data;
+// };
 
 
-export const getSingleStudentAssignment = async (
-  studentId: string,
-  asId: string
-) => {
+// export const getSingleStudentAssignment = async (
+//   studentId: string,
+//   asId: string
+// ) => {
 
-  console.log(studentId,asId);
+//   console.log(studentId,asId);
   
-  const response = await api.get(
-    `/student/${studentId}/assignment`
-  );
+//   const response = await api.get(
+//     `/student/${studentId}/assignment`
+//   );
 
-  console.log(response);
+//   console.log(response);
   
 
-  let data = response.data.data.filter(a => a._id == asId)
+//   let data = response.data.data.filter(a => a._id == asId)
 
-  console.log("==>", data);
+//   console.log("==>", data);
 
 
-  return data[0];
-};
+//   return data[0];
+// };
 
 
 
@@ -99,6 +99,69 @@ export const updateProjectUrl = async (
   const response = await api.put(`student/123/project/${projectId}`, {
     [field]: value,
   });
+
+  return response.data;
+};
+
+
+
+
+export interface StudentAssignment {
+  _id: string;
+
+  assignmentId: {
+    _id: string;
+    title: string;
+    description: string | null;
+    startDate: string | null;
+    dueDate: string | null;
+    fileUrl: string | null;
+  };
+
+  submissionDate: string | null;
+  grade: string | null;
+  feedback: string | null;
+  fileUrl: string | null;
+
+  status: "pending" | "submitted" | "graded" | "late";
+}
+
+export const getStudentAssignments = async (
+  studentId: string
+): Promise<StudentAssignment[]> => {
+
+  console.log('adsdsadsad');
+  
+  const response = await api.get(
+    `/assignment/student/${studentId}`
+  );
+
+  return response.data.data ?? [];
+};
+
+export const getSingleStudentAssignment = async (
+  studentId: string,
+  studentAssignmentId: string
+): Promise<StudentAssignment> => {
+  const response = await api.get(
+    `/assignment/${studentAssignmentId}/student/${studentId}`
+  );
+
+  return response.data.data;
+};
+
+export const submitStudentAssignment = async (
+  studentId: string,
+  studentAssignmentId: string,
+  file: File
+) => {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await api.post(
+    `/student/${studentId}/assignment/${studentAssignmentId}/submit`,
+    formData
+  );
 
   return response.data;
 };

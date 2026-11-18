@@ -80,48 +80,26 @@ const BatchDetailsPage: React.FC = () => {
     return (
         <section className="space-y-6">
 
-            {/* Back */}
-            <Link
-                to="/batches"
-                className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900"
-            >
-                <ChevronLeft className="h-4 w-4" />
-                Back to Batches
-            </Link>
 
             {/* Page Header */}
-            <div>
-                <p className="text-sm text-gray-500">
-                    Batch Details
-                </p>
+            <div className="mb-5 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100">
+                    <BookOpen className="h-5 w-5 text-gray-600" />
+                </div>
 
-                <h1 className="text-2xl font-semibold text-gray-900">
-                    {batch.batchName}
-                </h1>
+                <div>
+                    <h2 className="font-semibold text-gray-900">
+                        Batch Information
+                    </h2>
 
-                <p className="mt-1 text-sm text-gray-500">
-                    {batch.batchCode}
-                </p>
+                    <p className="text-sm text-gray-500">
+                        Basic information about this batch
+                    </p>
+                </div>
             </div>
 
             {/* Batch Information */}
             <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-
-                <div className="mb-5 flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100">
-                        <BookOpen className="h-5 w-5 text-gray-600" />
-                    </div>
-
-                    <div>
-                        <h2 className="font-semibold text-gray-900">
-                            Batch Information
-                        </h2>
-
-                        <p className="text-sm text-gray-500">
-                            Basic information about this batch
-                        </p>
-                    </div>
-                </div>
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
@@ -167,7 +145,7 @@ const BatchDetailsPage: React.FC = () => {
                         value={converToDate(batch.endDate)}
                     />
 
-                   
+
 
                 </div>
 
