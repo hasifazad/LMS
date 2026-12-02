@@ -92,7 +92,7 @@ const StudentBatches = () => {
             try {
                 setLoading(true);
 
-                const batches = await getBatches();
+                const batches = await getBatches("");
 
                 console.log(batches);
                 

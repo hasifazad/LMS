@@ -338,6 +338,7 @@ export interface CreateAssignmentPayload {
   startDate: string | null;
   dueDate: string | null;
   fileUrl: string | null;
+  createdBy: string | null
 }
 
 export const createAssignment = async (
@@ -377,8 +378,9 @@ export interface AssignmentStudent {
   email?: string;
   enrollmentNumber?: string;
   profilePicture?: string;
+  status?: string;
   batch?: {
-    _id: string;
+    _id?: string;
     batchName?: string;
     batchCode?: string;
   } | null;

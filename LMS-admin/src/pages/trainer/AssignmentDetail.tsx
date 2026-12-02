@@ -234,7 +234,7 @@ const AssignmentDetails = () => {
         return students.filter((student) => {
             if (assignedStudentIds.has(student._id)) return false;
 
-            const name = getStudentName(student).toLowerCase();
+            const name = getStudentName(student._id).toLowerCase();
             const email = (student.email || "").toLowerCase();
             const enrollment = (
                 student.enrollmentNumber || ""
@@ -817,7 +817,7 @@ const AssignmentDetails = () => {
                                         <tr key={record._id} className="hover:bg-slate-50">
                                             <td className="px-5 py-4">
                                                 <p className="text-sm font-medium text-slate-800">
-                                                    {getStudentName(record.studentId)}
+                                                    {getStudentName(record._id)}
                                                 </p>
                                                 <p className="text-xs text-slate-500">
                                                     {record.studentId?.email}
@@ -862,7 +862,7 @@ const AssignmentDetails = () => {
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="min-w-0">
                                             <p className="truncate text-sm font-semibold text-slate-800">
-                                                {getStudentName(record.studentId)}
+                                                {getStudentName(record._id)}
                                             </p>
                                             <p className="truncate text-xs text-slate-500">
                                                 {record.studentId?.email}
